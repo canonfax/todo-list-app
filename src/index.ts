@@ -16,8 +16,11 @@ const todo2 = new TodoItem(2, {
 todoList.addItem(todo1);
 todoList.addItem(todo2);
 
+console.log("---- LIST ITEMS ----");
 todoList.listItems();
 
+console.log("---- DELETE ITEM ----");
 todoList.deleteItem(1);
 
+console.log("---- LIST AFTER DELETE ----");
 todoList.listItems();
