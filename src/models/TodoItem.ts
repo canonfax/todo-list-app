@@ -14,7 +14,7 @@ export class TodoItem<T> {
 
     set id(value: number) {
         if (value <= 0) {
-            throw new Error("Az azonosítónak pozitívnak kell lennie.");
+            throw new Error("Az ID nem lehet negatív!");
         }
         this._id = value;
     }

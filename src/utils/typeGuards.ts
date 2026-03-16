@@ -1,12 +1,10 @@
-export type TexTodo = string;
+export type TodoContent = 
+    | string
+    | { message: string; dueDate: Date };
 
-export type DateTodo = {
-    message: string;
-    dueDate: Date;
-};
+export function isDetailedTodo(
+    content: TodoContent
+): content is { message: string; dueDate: Date } {
 
-export type TodoContent = TexTodo | DateTodo;
-
-export function isDateTodo(content: TodoContent): content is DateTodo {
-    return (content as DateTodo).dueDate !==undefined;
+    return typeof content === "object" && "message" in content;
 }

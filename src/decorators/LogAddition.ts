@@ -6,7 +6,8 @@ export function LogAddition(
     const originalMethod = descriptor.value;
 
     descriptor.value = function (...args: any[]) {
-        console.log("Új feladat hozzáadása...");
+        console.log("Új teendő hozzáadása...");
+
         return originalMethod.apply(this, args);
     };
 }

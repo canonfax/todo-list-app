@@ -1,26 +1,32 @@
-import { TodoItem } from "./models/TodoItem";
-import { TodoList } from "./services/TodoList";
-import { TodoContent } from "./utils/typeGuards";
+import { TodoItem } from "./models/todoItem";
+import { TodoList } from "./services/todoList";
+import { isDetailedTodo, TodoContent } from "./utils/typeGuards";
 
 const todoList = new TodoList<TodoContent>();
-
 
 const todo1 = new TodoItem(1, "TypeScript tanulás");
 
 const todo2 = new TodoItem(2, {
-    message: "Projekt leadás",
-    dueDate: new Date("2026-03-25")
+    message: "Project leadás",
+    dueDate: new Date()
 });
-
 
 todoList.addItem(todo1);
 todoList.addItem(todo2);
 
-console.log("---- LIST ITEMS ----");
 todoList.listItems();
 
-console.log("---- DELETE ITEM ----");
-todoList.deleteItem(1);
+function printTodo(item: TodoItem<TodoContent>) {
 
-console.log("---- LIST AFTER DELETE ----");
-todoList.listItems();
+    const content = item.content;
+
+    if (isDetailedTodo(content)) {
+        console.log(content.message);
+        console.log(content.dueDate);
+    } else {
+        console.log(content);
+    }
+}
+
+printTodo(todo1);
+printTodo(todo2);
